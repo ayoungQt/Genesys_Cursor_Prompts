@@ -1,0 +1,161 @@
+Acct #,Interaction ID Links,Call or Chat?,GC Agent CoPilot Summary,"In your opinion, was the AI summary good enough for the next CSS Agent to understand what happened?","If not, why?",What you submitted into Salesforce,
+12345678,,Call,"Details:
+Account Access -
+- The Client called because they couldn't purchase options on the white phone app.
+- The Agent checked the account settings and found both cash and tax receiving accounts were enabled at level 1.
+
+Platform Options -
+- The white phone app only supports stocks and ETF trading.
+- The black phone app called 'Eagle Mobile' is the advanced platform with options trading available.
+- The Agent explained that only the 'H' series accounts have options available.
+
+Account Management -
+- The Client can open as many cash accounts as they want for different purposes.
+- The Agent confirmed that information from the old account will be available in the new app.",No,"Had to change some incorrect terms:
+- tax receiving accounts should be TFSA.
+- Eagle Mobile should be Edge Mobile.
+- 'H' series should be Edge series.
+
+If I pasted this into Salesforce, the next CSS Agent would be confused by these strange terms.","Account Access -
+- The Client called because they couldn't purchase options on the white phone app. (Quest Mobile)
+- The Agent checked the account settings and found both cash and TFSA accounts were enabled at level 1.
+
+Platform Options -
+- The white phone app only supports stocks and ETF trading.
+- The black phone app called 'Edge Mobile' is the advanced platform with options trading available.
+- The Agent explained that only the Edge series platforms have options available.
+
+Account Management -
+- The Client can open as many cash accounts as they want for different purposes.
+- The Agent confirmed that information from the old account will be available in the new app.",
+26923725,,Call,"Details:
+Details:  
+* The Client's Ultimate Goal / High-Priority Intent: Confirm the fee structure for charitable donations from a margin account, specifically to verify if a $150 transfer fee is applicable when selling shares to charity.  
+* Context: Account ending in ...777  
+
+Activities  
+* Agent verified the Client's identity and login details (name: Vivian Berman, user name: vivian B99).  
+* Agent reviewed the Client's letter of direction and confirmed it was submitted for a charitable transfer from a margin account.  
+* Agent clarified the fee structure, noting that a $25 fee applies for partial transfers (e.g., selling a single position), not a full account transfer.  
+
+Resolution  
+* INVENTORY: Specific assets found — 1 position (shares) to be sold to charity, no specific ticker or dollar amount provided.  
+* ACTIONS: The letter of direction was accepted and recorded in the system with a note on the transaction. A $25 fee was confirmed as applicable for partial transfers.  
+* OUTCOME: Client was advised that the $150 fee was a generic message for full account transfers, not applicable to charitable donations of a single position. Client was instructed to add a note in the upload process to clarify the transaction type and avoid confusion. The next steps are to wait for email confirmation of the transaction and proceed with the next charitable donation.",Yes,Had to remove Inventory and Actions,"Details:
+Details:  
+* The Client's Ultimate Goal / High-Priority Intent: Confirm the fee structure for charitable donations from a margin account, specifically to verify if a $150 transfer fee is applicable when selling shares to charity.  
+* Context: Account ending in ...777  
+
+Activities  
+* Agent verified the Client's identity and login details (name: Vivian Berman, user name: vivian B99).  
+* Agent reviewed the Client's letter of direction and confirmed it was submitted for a charitable transfer from a margin account.  
+* Agent clarified the fee structure, noting that a $25 fee applies for partial transfers (e.g., selling a single position), not a full account transfer.  
+
+Resolution  
+
+* OUTCOME: Client was advised that the $150 fee was a generic message for full account transfers, not applicable to charitable donations of a single position. Client was instructed to add a note in the LOD when uploading to clarify the transaction type and avoid confusion. The next steps are to wait for email confirmation of the transaction and proceed with the next charitable donation.",
+53525676,,Call,"Details:
+Details:  
+* Client's Ultimate Goal: Re-establish access to their Quest account by recovering the username and resetting the password  
+* Context: Account ending in ...1020 (email: rainstn1020@gmail.com), last logged in July 2023  
+
+Activities  
+* Agent guided Client through the process of sending a government ID photo to support@questtrade.com for username recovery  
+* Agent verified Client's date of birth (December 3, 2002), address (15934 88 Avenue, SBC, V4N 2X9), and account history  
+* Agent confirmed account details and verified a position in DDR.TO (journaling stock) on file  
+* Agent provided a link to the journaling process and sent a confirmation email with instructions  
+
+Resolution  
+* INVENTORY: Specific assets found: 1 position in DDR.TO (value ~$3,000)  
+* ACTIONS: Username reset initiated (username: rainstn2002), verification code sent to phone (ending in 0388), password reset process completed  
+* OUTCOME: Client successfully received verification code, received email with journaling instructions, and will now be able to log in and manage account independently. Next steps: Client to reset password and manage DDR.TO position via journaling process.",Yes,Had to remove inventory,"Details:
+Details:  
+* Client's Ultimate Goal: Re-establish access to their Quest account by recovering the username and resetting the password  
+* Context: Account ending in ...1020 (email: rainstn1020@gmail.com), last logged in July 2023  
+
+Activities  
+* Agent guided Client through the process of sending a government ID photo to support@questtrade.com for username recovery  
+* Agent verified Client's date of birth (December 3, 2002), address (15934 88 Avenue, SBC, V4N 2X9), and account history  
+* Agent confirmed account details and verified a position in DDR.TO (journaling stock) on file  
+* Agent provided a link to the journaling process and sent a confirmation email with instructions  
+
+Resolution  
+
+* ACTIONS: Username reset initiated (username: rainstn2002), verification code sent to phone (ending in 0388), password reset process completed  
+* OUTCOME: Client successfully received verification code, received email with journaling instructions, and will now be able to log in and manage account independently. Next steps: Client to reset password.",
+30134609,,Call,"Details:
+Details:  
+* Client's Ultimate Goal: Account Closure and transfer of funds from Quest Wealth to Margin Self-Directed Account (H Series)  
+* Context: Account ending in ...468  
+
+Activities  
+* Agent verified Client's username and account details for authentication  
+* Confirmed Client's intent to close the Quest Wealth cash account and transfer all funds to the margin self-directed account  
+* Confirmed transfer would be in Canadian dollars, with all U.S. equity positions to be liquidated and U.S. cash converted to CAD  
+
+Resolution  
+* INVENTORY: $7,900 in Canadian cash and $49,000 in U.S. cash (total equity and cash)  
+* ACTIONS: Account closure initiated, funds transfer processed to margin self-directed account (H Series) with case number assigned  
+* OUTCOME: Transfer process expected to complete within 3–5 business days; funds will be fully transferred to margin account; case number provided for reference and tracking",Yes,Had t remove inventory,"Details:
+Details:  
+* Client's Ultimate Goal: Account Closure and transfer of funds from Quest Wealth to Margin Self-Directed Account (H Series)  
+* Context: Account ending in ...468  
+
+Activities  
+* Agent verified Client's username and account details for authentication  
+* Confirmed Client's intent to close the Quest Wealth cash account and transfer all funds to the margin self-directed account  
+* Confirmed transfer would be in Canadian dollars, with all U.S. equity positions to be liquidated and U.S. cash converted to CAD  
+
+Resolution  
+
+* ACTIONS: Account closure initiated, funds transfer processed to margin self-directed account (H Series) with case number assigned  
+* OUTCOME: Transfer process expected to complete within 3–5 business days; funds will be fully transferred to margin account; case number provided for reference and tracking",
+60183783,,Call,"Details:
+Details:  
+* Ultimate Goal: Confirm transfer fee structure for RRSP account transfer out  
+* Context: Client with a non-self-directed RRSP account (Quest Rad listed), transferring funds out of a previous institution to Quest  
+
+Activities  
+* Agent clarified that Quest does not offer a fee waiver for RRSP transfers within 90 days of account closure or fund cessation  
+* Agent confirmed standard transfer fee of $150 plus applicable taxes for outflows, regardless of time frame  
+* Agent explained that transfer fee applies only to intentional transfers, not to failed or erroneous transfers (which would be reversed and not charged)  
+
+Resolution  
+* INVENTORY: Client's RRSP account (specific account ending not provided)  
+* ACTIONS: No transactions processed; fee structure confirmed and explained  
+* OUTCOME: Client now understands transfer fee applies to intentional RRSP outflows, with no 90-day exemption; next steps: Client to proceed with transfer if desired, with awareness of $150 fee and taxes applicable",Yes,Made some changes and removed Whole resolution section? ,"Details:
+Details:  
+* Ultimate Goal: Confirm transfer fee structure for RRSP account transfer out  
+* Context: Client with a non-self-directed RRSP account (Quest Rad listed), transferring funds out of a previous institution to Quest  
+
+Activities  
+* Agent clarified that Quest does not offer a fee waiver for RRSP transfers within 90 days of account closure or fund cessation  
+* Agent confirmed standard transfer fee of $150 plus applicable taxes for outflows, regardless of time frame  
+* Agent explained that transfer fee applies only to intentional transfers, not to failed or erroneous transfers (which would be reversed and not charged)  ",
+52154714,,Chat,"Details:
+Details:
+Purpose
+* Account Closure
+* Context: Account ending in ...468
+
+Activities
+* Agent guided Client through the account closure process.
+* Client requested to withdraw all remaining funds.
+
+Resolution
+* INVENTORY: $5,234.56 in cash
+* ACTIONS: Agent processed withdrawal of $5,234.56 from the Client's account.
+* OUTCOME: Account has been closed. No further actions required.",Yes,Missed that customer said issue was resolved,"Details:
+Details:
+Purpose
+* Account Closure
+* Context: Account ending in ...468
+
+Activities
+* Agent guided Client through the account closure process.
+* Client requested to withdraw all remaining funds.
+
+Resolution
+* INVENTORY: $5,234.56 in cash
+* ACTIONS: Agent processed withdrawal of $5,234.56 from the Client's account.
+* OUTCOME: Account has been closed. No further actions required.",

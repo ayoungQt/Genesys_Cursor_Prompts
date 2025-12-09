@@ -1,0 +1,16 @@
+{
+  "testCases": [
+    {
+      "name": "Test Case 1",
+      "input": "Analyze the benefits of remote work",
+      "expected": "summary",
+      "evaluator": null
+    },
+    {
+      "name": "Test Case 2",
+      "input": "What are the main challenges of AI?",
+      "expected": "challenges",
+      "evaluator": null
+    }
+  ]
+}

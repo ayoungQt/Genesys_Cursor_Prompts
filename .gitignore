@@ -1,0 +1,25 @@
+# Environment variables
+.env
+
+# Output files
+outputs/
+*.log
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test results cache
+.cache/
+
+
+
