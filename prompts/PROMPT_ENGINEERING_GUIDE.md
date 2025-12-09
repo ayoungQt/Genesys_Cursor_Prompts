@@ -283,13 +283,18 @@ A systematic approach to testing prompts using CSV files with test cases:
    - Include columns for: question, expected behavior, category, etc.
    - Include diverse scenarios: routine questions, problems, planning questions, emotional states
 
-2. **Upload CSV to Testing Tool**
-   - Upload the CSV file to your prompt testing system
-   - The system runs each test case through the prompt
-   - Generates responses for each scenario
+2. **Run CSV Audit**
+   ```bash
+   npm run audit
+   ```
+   - Place CSV file in `audits/` directory
+   - Run the audit command
+   - The CLI tool processes each test case through the prompt
+   - Generates responses and confidence scores for each scenario
 
 3. **Review Confidence Scores**
-   - The system provides confidence scores for each response
+   - Results are saved in `outputs/` directory
+   - Each test case receives a confidence score
    - Scores indicate how well the prompt handled each scenario
    - Lower scores indicate areas needing improvement
 
@@ -304,9 +309,13 @@ A systematic approach to testing prompts using CSV files with test cases:
    - Clarify instructions for ambiguous cases
 
 6. **Re-test**
-   - Upload updated CSV with same test cases
+   ```bash
+   npm run audit
+   ```
+   - Run audit again with updated prompt
    - Compare new confidence scores to previous scores
-   - Verify improvements
+   - Use `npm run audit:compare` to compare results side-by-side
+   - Verify improvements in low-scoring scenarios
 
 #### **CSV File Structure Example:**
 
@@ -331,7 +340,158 @@ question,category,expected_behavior,notes
 - **Find Patterns:** Group low scores by category to identify systematic issues
 - **Prioritize Fixes:** Address lowest-scoring scenarios first
 
-### 2. **Role-Playing**
+### 2. **CLI Testing Tools (JavaScript)**
+
+This repository includes a comprehensive CLI tool system for testing prompts programmatically:
+
+#### **Available Commands:**
+
+**Initialize Project:**
+```bash
+npm run init
+```
+Creates directory structure and sample files for prompts and test cases.
+
+**Test a Prompt:**
+```bash
+# Interactive mode - select prompt and test file
+npm test
+
+# Test specific prompt and test file
+npm test -- --prompt my-prompt.txt --test my-tests.json
+
+# Test all prompts against all test files
+npm run test:all
+```
+
+**Compare Results:**
+```bash
+npm run compare
+```
+Compare two result files side-by-side to see improvements between prompt versions.
+
+**Analyze All Results:**
+```bash
+npm run analyze
+```
+View summary statistics for all test runs, including pass rates and performance metrics.
+
+**Audit Tools:**
+```bash
+npm run audit              # Run audit analysis
+npm run audit:compare      # Compare audit results
+npm run audit:report       # Generate audit reports
+```
+
+#### **How the Tools Work:**
+
+1. **Prompt Manager** (`src/prompt-manager.js`):
+   - Loads and manages prompt files from `prompts/` directory
+   - Extracts metadata and version information
+   - Handles prompt file reading and parsing
+
+2. **Test Manager** (`src/test-manager.js`):
+   - Loads test cases from JSON files in `test-materials/`
+   - Manages test case execution
+   - Handles test case evaluation
+
+3. **Gemini Client** (`src/gemini-client.js`):
+   - Interfaces with Google Gemini API
+   - Sends prompts and receives responses
+   - Handles API configuration and error handling
+
+4. **Results Manager** (`src/results-manager.js`):
+   - Stores test results in `outputs/` directory
+   - Tracks pass/fail rates, token usage, duration
+   - Enables result comparison and analysis
+
+5. **Audit Manager** (`src/audit-manager.js`):
+   - Processes CSV audit files
+   - Analyzes prompt performance across test scenarios
+   - Generates confidence scores and metrics
+
+6. **Report Generator** (`src/report-generator.js`):
+   - Creates detailed reports from test results
+   - Formats output for easy review
+   - Generates comparison reports
+
+7. **CLI Interface** (`src/cli.js`):
+   - Provides command-line interface for all tools
+   - Interactive prompts for selecting prompts/tests
+   - Coordinates all components
+
+#### **Workflow with CLI Tools:**
+
+1. **Setup:**
+   ```bash
+   npm install
+   cp env.example .env
+   # Add your GEMINI_API_KEY to .env
+   npm run init
+   ```
+
+2. **Create Test Cases:**
+   - Create JSON files in `test-materials/` directory
+   - Define test cases with inputs, expected outputs, and evaluators
+
+3. **Run Tests:**
+   ```bash
+   npm test
+   ```
+   - Select your prompt file
+   - Select your test file
+   - Review results in `outputs/` directory
+
+4. **Analyze Results:**
+   ```bash
+   npm run analyze
+   ```
+   - View summary statistics
+   - Identify low-performing scenarios
+
+5. **Refine and Re-test:**
+   - Update prompt based on results
+   - Run tests again
+   - Compare results: `npm run compare`
+
+#### **CSV Audit Workflow:**
+
+For CSV-based testing (as mentioned in section 1):
+
+1. **Prepare CSV File:**
+   - Create CSV with test questions and expected behaviors
+   - Place in `audits/` directory
+
+2. **Run Audit:**
+   ```bash
+   npm run audit
+   ```
+   - Processes CSV file
+   - Tests prompt against each scenario
+   - Generates confidence scores
+
+3. **Review Scores:**
+   - Check confidence scores for each test case
+   - Identify low-scoring scenarios
+   - Focus improvements on weak areas
+
+4. **Compare Audits:**
+   ```bash
+   npm run audit:compare
+   ```
+   - Compare audit results before/after prompt changes
+   - Track improvements in confidence scores
+
+5. **Generate Reports:**
+   ```bash
+   npm run audit:report
+   ```
+   - Create detailed audit reports
+   - Document performance metrics
+
+**For detailed usage instructions, see the [README.md](../README.md) file.**
+
+### 3. **Role-Playing**
 Test prompts by role-playing conversations:
 - You play the user
 - AI responds as the bot
